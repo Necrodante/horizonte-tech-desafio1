@@ -1,0 +1,23 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LerArquivosDaZonaRaw",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::horizonte-tech-fellow-franklin/raw/*"
+    },
+    {
+      "Sid": "GravarControleDeIngestao",
+      "Effect": "Allow",
+      "Action": "s3:PutObject",
+      "Resource": "arn:aws:s3:::horizonte-tech-fellow-franklin/refined/controle_ingestao/*"
+    },
+    {
+      "Sid": "EscreverLogsDestaFuncao",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:us-east-1:ID_DA_CONTA:log-group:/aws/lambda/horizonte-tech-ingestao-franklin:*"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+# Reflexão
+
+## 1. Qual decisão técnica eu mudaria se fizesse o desafio de novo? Por quê?
+Se eu fosse fazer o desafio novamente, tentaria automatizar a etapa de transformação dos dados. Atualmente, quando um arquivo chega na pasta raw/, a ingestão é iniciada automaticamente, mas a atualização das tabelas ainda depende de executar uma segunda função manualmente. Acredito que automatizar essa parte deixaria o processo mais completo e evitaria que os dados da camada trusted/ ficassem desatualizados. Só precisaria tomar cuidado para que a função não fosse executada várias vezes por causa da chegada dos 13 arquivos.
+
+## 2. Em qual pergunta a resposta gerada foi pior que a extrativa? O que explica a diferença?
+Na P08, que trata sobre o envio de dados de clientes para uma ferramenta de IA externa. A resposta gerada estava correta, mas acabou deixando de fora a necessidade de solicitar aprovação por meio de um chamado no portal de TI. Esse procedimento aparecia na resposta extrativa. Acredito que isso aconteceu porque o modelo precisava responder em apenas duas frases e acabou priorizando as informações que considerou mais importantes. Já na resposta extrativa conseguiu trazer essa parte porque utiliza diretamente o trecho encontrado no documento, sem precisar resumir ou interpretar a informação.
+
+## 3. Qual permissão removi ou reduzi durante o desafio? O que mudou?
+Durante o desafio, escolhi limitar as permissões de logs das funções Lambda. Criei os grupos de logs manualmente e deixei de conceder a permissão logs:CreateLogGroup às funções. Mesmo com essa restrição, elas continuaram registrando suas execuções normalmente, já que ainda tinham permissão para criar fluxos de log e escrever nos grupos correspondentes. Essa foi uma forma de aplicar o princípio do menor privilégio, concedendo somente as permissões necessárias para o funcionamento das funções.
