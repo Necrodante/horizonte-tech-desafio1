@@ -1,0 +1,46 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LerArquivosDaZonaTrusted",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::horizonte-tech-fellow-franklin/trusted/*"
+    },
+    {
+      "Sid": "ListarSomenteAZonaTrusted",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::horizonte-tech-fellow-franklin",
+      "Condition": {"StringLike": {"s3:prefix": ["trusted/*"]}}
+    },
+    {
+      "Sid": "RegistrarTabelasEParticoes",
+      "Effect": "Allow",
+      "Action": [
+        "glue:GetDatabase",
+        "glue:GetTable",
+        "glue:GetTables",
+        "glue:CreateTable",
+        "glue:UpdateTable",
+        "glue:GetPartition",
+        "glue:GetPartitions",
+        "glue:BatchGetPartition",
+        "glue:BatchCreatePartition",
+        "glue:UpdatePartition",
+        "glue:BatchUpdatePartition"
+      ],
+      "Resource": [
+        "arn:aws:glue:us-east-1:ID_DA_CONTA:catalog",
+        "arn:aws:glue:us-east-1:ID_DA_CONTA:database/horizonte_tech_franklin",
+        "arn:aws:glue:us-east-1:ID_DA_CONTA:table/horizonte_tech_franklin/*"
+      ]
+    },
+    {
+      "Sid": "EscreverLogsDoCrawler",
+      "Effect": "Allow",
+      "Action": ["logs:CreateLogGroup", "logs:CreateLogStream", "logs:PutLogEvents"],
+      "Resource": "arn:aws:logs:us-east-1:ID_DA_CONTA:log-group:/aws-glue/crawlers*"
+    }
+  ]
+}
